@@ -31,7 +31,7 @@ const startGame = {
   purchases: [], // [{ email, round, count, cost, date }]
   history: [], // [{ round, winnerEmail, winnerName, prize, date }]
   announcements: [
-    { id: 1, title: "Welcome to Lucky Block", body: "Register, add test funds and buy your first ticket.", date: "Launch" },
+    { id: 1, title: "Welcome to AK Tours & Travels", body: "Register, add test funds and buy your first ticket.", date: "Launch" },
     { id: 2, title: "How winners are picked", body: "Every ticket is one entry. More tickets means better odds.", date: "Launch" },
   ],
 };
