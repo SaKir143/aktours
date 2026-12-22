@@ -46,6 +46,24 @@
                 isolation: isolate;
             }
 
+            #packageDetailsModal .package-details-modal {
+                color: #1f2937;
+                background: rgba(255, 255, 255, 0.48);
+                border: 1px solid rgba(255, 255, 255, 0.68);
+                border-radius: 1.25rem;
+                box-shadow: 0 18px 55px rgba(0, 0, 0, 0.22);
+                backdrop-filter: blur(22px) saturate(145%);
+                -webkit-backdrop-filter: blur(22px) saturate(145%);
+            }
+            #packageDetailsModal .modal-header,
+            #packageDetailsModal .modal-body {
+                background: transparent;
+                border-color: rgba(255, 255, 255, 0.4);
+            }
+            #packageDetailsModal .modal-title {
+                color: #111827;
+            }
+
             .hero-area-2::after {
                 content: "";
                 position: absolute;
@@ -169,6 +187,29 @@
                 height: 100%;
                 margin-right: 0;
                 margin-left: 0;
+                padding-left: clamp(1rem, 4vw, 4rem);
+                padding-right: clamp(1rem, 4vw, 4rem);
+            }
+
+            .hero-area-2 .swiper-slide > .row > [class*="col-"] {
+                padding-left: clamp(0.5rem, 1.5vw, 1.5rem);
+                padding-right: clamp(0.5rem, 1.5vw, 1.5rem);
+            }
+
+            .hero-area-2 .hero-image {
+                max-width: 100%;
+                margin-left: auto;
+            }
+
+            @media (min-width: 992px) {
+                .hero-area-2 .swiper-slide > .row > .col-lg-6:first-child {
+                    flex: 0 0 45%;
+                    max-width: 45%;
+                }
+                .hero-area-2 .swiper-slide > .row > .col-lg-6:last-child {
+                    flex: 0 0 55%;
+                    max-width: 55%;
+                }
             }
 
             .hero-area-2 .swiper-pagination {
@@ -514,6 +555,33 @@
                                </div>
                            </div>
                        </div>
+
+                       <div class="swiper-slide">
+                           <div class="row g-0 align-items-center py-8">
+                               <div class="col-lg-6 order-2 order-lg-1">
+                                   <div class="hero-content ps-lg-5 ps-3 pe-3 py-8">
+                                       <h1 class="display-4 fw-bold mb-3">Every Mile, Made<br>Comfortable</h1>
+                                       <p class="lead mb-4">Sit Back & Enjoy<br>A Comfortable Ride,<br>Wherever The Road Takes You.</p>
+                                       <div class="d-flex gap-3">
+                                           <a href="tel:+919629471425" class="btn btn-theme fw-bold btn-lg">Call Now</a>
+                                           <!-- <a href="#" class="btn btn-theme-outline fw-bold btn-lg">Download App</a> -->
+                                       </div>
+                                   </div>
+                               </div>
+                               <div class="col-lg-6 order-1 order-lg-2">
+                                   <div class="hero-image position-relative">
+                                       <img src="assets/images/5.png" 
+                                            class="img-fluid w-100" 
+                                            alt="ak tours"
+                                            width="805" 
+                                            height="363">
+                                   </div>
+                               </div>
+                           </div>
+                       </div>
+
+
+
                    </div>
                    
                    <div class="swiper-pagination"></div>
@@ -602,7 +670,7 @@
                                             <input class="form-check-input" type="radio" name="car-opts" id="luxury" value="Ertiga" required>
                                             <label class="car-label vertical" for="luxury">
                                             <div class="car-image">
-                                                <img src="assets/images/dashboard/car-4.webp" alt="ak tours">
+                                                <img src="assets/images/dashboard/car-2.webp" alt="ak tours">
                                             </div>
                                             </label>
                                             <div class="car-details text-center mt-2">
@@ -864,7 +932,7 @@
             </div>
 
             <div class="container">     
-                <div class="row text-center mb-5">
+                <div class="row text-center mb-5 mt-5">
                    <div class="col-12">
                        <h2 class="display-6 fw-bold mb-4">6 Padai Veedu Visit</h2>
                     </div>
@@ -941,7 +1009,7 @@
            </div>
 
            <div class="container">     
-                <div class="row text-center mb-5">
+                <div class="row text-center mb-5 mt-5">
                     <div class="col-12">
                        
                         <h2 class="display-6 fw-bold mb-4">Gods Own Keralam</h2>
@@ -997,7 +1065,7 @@
             </div>
 
             <div class="container">     
-                <div class="row text-center mb-5">
+                <div class="row text-center mb-5 mt-5">
                         <div class="col-12">
                         
                             <h2 class="display-6 fw-bold mb-4">ECR Drive</h2>
