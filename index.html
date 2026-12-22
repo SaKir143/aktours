@@ -43,6 +43,34 @@
                 width: 100%;
                 height: 100vh;
                 min-height: 100vh;
+                isolation: isolate;
+            }
+
+            .hero-area-2::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: 1;
+                pointer-events: none;
+                opacity: 0.55;
+                background-image:
+                    radial-gradient(circle, rgba(255, 204, 0, 0.9) 1px, transparent 2px),
+                    radial-gradient(circle, rgba(255, 255, 255, 0.75) 1px, transparent 2px),
+                    radial-gradient(circle, rgba(255, 204, 0, 0.55) 1.5px, transparent 2.5px);
+                background-size: 83px 97px, 137px 151px, 211px 193px;
+                background-position: 0 0, 35px 60px, 80px 20px;
+                animation: heroParticleDrift 24s linear infinite;
+            }
+            .hero-area-2 > .container {
+                position: relative;
+                z-index: 2;
+            }
+            @keyframes heroParticleDrift {
+                from { background-position: 0 0, 35px 60px, 80px 20px; }
+                to { background-position: 0 -194px, 35px -302px, 80px -386px; }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .hero-area-2::after { animation: none; }
             }
 
             @supports (height: 100svh) {
@@ -50,6 +78,68 @@
                     height: 100svh;
                     min-height: 100svh;
                 }
+            }
+
+            /* Continuously scroll the duplicated route list for a seamless marquee. */
+            .ak-marquee-strip {
+                overflow: hidden;
+                width: 100%;
+                background-color: #000;
+            }
+            /* Keep all four vehicle choices visible in one row on every screen. */
+            .ride-booking-section .car-selection-section .car-options {
+                display: flex;
+                flex-wrap: nowrap;
+                justify-content: space-between;
+                gap: clamp(0.2rem, 1.5vw, 0.75rem);
+                width: 100%;
+                overflow: hidden;
+            }
+            .ride-booking-section .car-selection-section .car-options .car-option {
+                flex: 1 1 0;
+                min-width: 0;
+                max-width: none;
+            }
+            .ride-booking-section .car-selection-section .car-options .car-option .car-label {
+                padding: clamp(0.25rem, 1vw, 1rem);
+            }
+            .ride-booking-section .car-selection-section .car-options .car-option .car-label .car-image {
+                width: 100%;
+                height: clamp(48px, 12vw, 100px);
+            }
+            .ride-booking-section .car-selection-section .car-options .car-option .car-details p {
+                font-size: clamp(0.58rem, 2.4vw, 0.9rem);
+                overflow-wrap: anywhere;
+            }
+            .ride-booking-section .car-selection-section .car-options .car-option .car-details h4 {
+                font-size: clamp(0.75rem, 3vw, 1.25rem);
+            }
+            .ak-marquee-track {
+                display: flex;
+                width: max-content;
+                gap: 2.5rem;
+                animation: akMarqueeLoop 28s linear infinite;
+                will-change: transform;
+            }
+            .ak-marquee-item {
+                flex: 0 0 auto;
+                white-space: nowrap;
+                font-size: 1.4rem;
+                color: #ffcc00;
+            }
+            @keyframes akMarqueeLoop {
+                from { transform: translateX(0); }
+                to { transform: translateX(-50%); }
+            }
+            .ak-marquee-strip:hover .ak-marquee-track {
+                animation-play-state: paused;
+            }
+            @media (max-width: 767.98px) {
+                .ak-marquee-track { gap: 1.5rem; animation-duration: 16s; }
+                .ak-marquee-item { font-size: 1.15rem; }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .ak-marquee-track { animation: none; }
             }
 
             .hero-area-2 > .container {
@@ -520,6 +610,19 @@
                                             <p>Ertiga</p>
                                             </div>
                                         </div>
+
+                                        <div class="car-option">
+                                            <input class="form-check-input" type="radio" name="car-opts" id="innova-9x" value="9X Innova" required>
+                                            <label class="car-label vertical" for="innova-9x">
+                                            <div class="car-image">
+                                                <img src="assets/images/dashboard/car-4.webp" alt="9X Innova">
+                                            </div>
+                                            </label>
+                                            <div class="car-details text-center mt-2">
+                                            <h4>9x</h4>
+                                            <p>Innova</p>
+                                            </div>
+                                        </div>
                                 
                                         <div class="car-option">
                                             <input class="form-check-input" type="radio" name="car-opts" id="tourist" value="Traveller" required>
@@ -533,6 +636,7 @@
                                             <p>Traveller</p>
                                             </div>
                                         </div>
+                                        
                                         </div>
                                     </div>
                             
