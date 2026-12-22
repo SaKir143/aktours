@@ -95,6 +95,29 @@
                 color: #111;
             }
 
+            .google-review-actions {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .google-review-actions .google-rating-card {
+                margin-bottom: 0;
+            }
+
+            @media (max-width: 575.98px) {
+                .google-review-actions {
+                    align-items: stretch;
+                    flex-direction: column;
+                }
+
+                .google-review-actions .google-rating-card,
+                .google-review-actions .google-review-button {
+                    align-self: flex-start;
+                }
+            }
+
             .testimonial-google-icon {
                 width: 1.25rem;
                 height: 1.25rem;
@@ -408,6 +431,26 @@
            </div>
        </section>
 
+       <div class="ak-marquee-strip" aria-label="Popular routes">
+        <div class="ak-marquee-track">
+            <span class="ak-marquee-item"><i class="fas fa-gopuram"></i> Tirupati Darshan</span>
+            <span class="ak-marquee-item"><i class="fas fa-map-marker-alt"></i> Sri Kalahasti</span>
+            <span class="ak-marquee-item"><i class="fas fa-mountain"></i> Srisailam</span>
+            <span class="ak-marquee-item"><i class="fas fa-om"></i> 6 Padai Veedu</span>
+            <span class="ak-marquee-item"><i class="fas fa-water"></i> Gods Own Keralam</span>
+            <span class="ak-marquee-item"><i class="fas fa-road"></i> ECR Drive &amp; Pondicherry</span>
+            <span class="ak-marquee-item"><i class="fas fa-church"></i> Velankanni &amp; Nagore</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="ak-marquee-item"><i class="fas fa-gopuram"></i> Tirupati Darshan</span>
+            <span class="ak-marquee-item"><i class="fas fa-map-marker-alt"></i> Sri Kalahasti</span>
+            <span class="ak-marquee-item"><i class="fas fa-mountain"></i> Srisailam</span>
+            <span class="ak-marquee-item"><i class="fas fa-om"></i> 6 Padai Veedu</span>
+            <span class="ak-marquee-item"><i class="fas fa-water"></i> Gods Own Keralam</span>
+            <span class="ak-marquee-item"><i class="fas fa-road"></i> ECR Drive &amp; Pondicherry</span>
+            <span class="ak-marquee-item"><i class="fas fa-church"></i> Velankanni &amp; Nagore</span>
+        </div>
+        </div>
+
         <!--Book Now section starts here-->
       
        <section class="how-it-works-2 py-8 ">
@@ -517,6 +560,7 @@
                        <h2 class="google-reviews-title">Every journey is better with your feedback.</h2>
                        <p class="google-reviews-copy">Thank you for choosing AK Tours &amp; Travels. Share your experience and help more travellers discover a ride they can rely on.</p>
 
+                       <div class="google-review-actions">
                        <div class="google-rating-card" aria-label="Google rating and review count">
                            <span class="google-rating-score" data-google-rating aria-live="polite">—</span>
                            <div class="google-rating-details">
@@ -528,6 +572,7 @@
                        <a class="google-review-button" href="https://g.page/r/CToViDIkrPx_ECE/review" target="_blank" rel="noopener noreferrer">
                            <span class="google-g">G</span> Review us on Google <i class="fas fa-arrow-up-right-from-square"></i>
                        </a>
+                       </div>
                    </div>
 
                    <div class="col-lg-5">
