@@ -1,4 +1,60 @@
 document.addEventListener('DOMContentLoaded', function() {
+  // Load the current Google rating and review total for the business.
+  const rating = document.querySelector('[data-google-rating]');
+  const stars = document.querySelector('[data-google-stars]');
+  const reviewCount = document.querySelector('[data-google-review-count]');
+
+  if (rating && stars && reviewCount && window.google?.maps?.importLibrary) {
+    (async () => {
+      try {
+        const { Place } = await google.maps.importLibrary('places');
+        const { places } = await Place.searchByText({
+          textQuery: 'AK Tours & Travels, 265 Nethaji Street, Aranvoyal, Tiruvallur, Tamil Nadu 602025, India',
+          fields: ['displayName', 'formattedAddress', 'rating', 'userRatingCount'],
+          maxResultCount: 1,
+          region: 'IN'
+        });
+        const place = places?.[0];
+
+        if (!place || typeof place.rating !== 'number' || typeof place.userRatingCount !== 'number') {
+          throw new Error('Google Places returned no rating for the business.');
+        }
+
+        const roundedRating = Math.round(place.rating * 10) / 10;
+        rating.textContent = roundedRating.toFixed(1);
+        const fullStars = Math.floor(place.rating);
+        const hasHalfStar = place.rating - fullStars >= 0.25 && place.rating - fullStars < 0.75;
+        const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+        stars.replaceChildren();
+        for (let index = 0; index < fullStars; index += 1) {
+          const star = document.createElement('i');
+          star.className = 'fas fa-star';
+          star.setAttribute('aria-hidden', 'true');
+          stars.append(star);
+        }
+        if (hasHalfStar) {
+          const halfStar = document.createElement('i');
+          halfStar.className = 'fas fa-star-half-alt';
+          halfStar.setAttribute('aria-hidden', 'true');
+          stars.append(halfStar);
+        }
+        for (let index = 0; index < emptyStars; index += 1) {
+          const star = document.createElement('i');
+          star.className = 'far fa-star';
+          star.setAttribute('aria-hidden', 'true');
+          stars.append(star);
+        }
+        stars.setAttribute('aria-label', `${roundedRating.toFixed(1)} out of 5 stars`);
+        reviewCount.textContent = `${place.userRatingCount.toLocaleString()} ${place.userRatingCount === 1 ? 'review' : 'reviews'} on Google`;
+      } catch (error) {
+        rating.textContent = '—';
+        stars.textContent = '';
+        reviewCount.textContent = 'Google rating is temporarily unavailable.';
+        console.error('Could not load the Google rating.', error);
+      }
+    })();
+  }
+
   // Mobile Navbar Toggle
 
   const mobileNavToggle = document.querySelector('.mobile-nav-toggle .navbar-toggler');
